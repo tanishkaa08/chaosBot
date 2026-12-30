@@ -3,8 +3,21 @@ import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const dataDir = path.resolve('data');
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Use the hosting provider's persistent storage path if configured.
+// Otherwise, store the database in the project directory.
+const dataDir = process.env.DATA_DIR ||
+  path.resolve(__dirname, '../../data');
+
 fs.mkdirSync(dataDir, { recursive: true });
+
 
 const db = new Database(path.join(dataDir, 'chaosbot.sqlite'));
 db.pragma('journal_mode = WAL');
